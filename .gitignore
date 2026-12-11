@@ -23,7 +23,7 @@ dist/
 # dvclive scratch output when run outside `dvc exp run`.
 /dvclive/
 
-# What git keeps of `reports/` and `runs/` is lightweight text only (JSON/CSV/YAML).
+# What git keeps of `reports/` is lightweight text only (JSON/CSV/YAML).
 # Plots and audio are DVC-cached stage outputs or rendered from committed text.
 /reports/**/*.png
 /reports/**/*.jpg
@@ -31,9 +31,6 @@ dist/
 /reports/**/*.pdf
 /reports/**/*.wav
 /reports/**/*.flac
-/runs/**/*.png
-/runs/**/*.jpg
-/runs/**/*.svg
-/runs/**/*.pdf
-/runs/**/*.wav
-/runs/**/*.flac
+# Exception: the foasalsa figures are embedded in docs/foasalsa.md, so git keeps them
+# (regenerate with `python -m audio_ml.model.foasalsa.examples reports/foasalsa`).
+!/reports/foasalsa/*.png

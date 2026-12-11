@@ -1,0 +1,41 @@
+schema: '2.0'
+stages:
+  evaluate_salsa:
+    cmd: python3 -m audio_ml.stage.evaluate_salsa
+    deps:
+    - path: src/audio_ml/data/tau_nigens.py
+      hash: md5
+      md5: ae3da1c6ad310e21f99db7a88fb5b19c
+      size: 10019
+    - path: src/audio_ml/metrics/
+      hash: md5
+      md5: 51e7029fe8558d34218f66537864a7e5.dir
+      size: 14176
+      nfiles: 2
+    - path: src/audio_ml/model/foasalsa/
+      hash: md5
+      md5: 4ba3d6277239d74fea6d247ccf883887.dir
+      size: 30573
+      nfiles: 6
+    - path: src/audio_ml/stage/evaluate_salsa.py
+      hash: md5
+      md5: c8a63dbbff967413b78fa7d411088d6b
+      size: 3463
+    params:
+      params.yaml:
+        salsa_eval:
+          split: eval
+          n_clips: 20
+          match_threshold_deg: 20.0
+          min_bins: 5
+          min_support: 0.1
+    outs:
+    - path: reports/salsa/metrics.json
+      hash: md5
+      md5: 956cf5f5e35087e2e9e9e85c77f10369
+      size: 16603
+    - path: reports/salsa/tables
+      hash: md5
+      md5: c4dbc05d0c6f53b2e32368dd34777a49.dir
+      size: 5849734
+      nfiles: 6

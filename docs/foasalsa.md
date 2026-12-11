@@ -52,18 +52,24 @@ mics = TauNigens2021.mic_positions()  # [4, 3] tetrahedral capsules, r = 4.2 cm
 
 ## Layout
 
+Paths are relative to `src/audio_ml/`.
+
 | Module | What it does |
 |---|---|
 | `model/foasalsa/converter.py` | `FoaConverter`: regularized least-squares A→B encoder, applied as FIR filters. Also `encoding_error` and `max_frequency` |
 | `model/foasalsa/salsa.py` | `FoaSalsa`: a vectorized port of the authors' reference feature extractor |
 | `model/foasalsa/sh.py` | First-order SN3D/ACN harmonics, direction helpers, Fibonacci grid |
 | `model/foasalsa/simulate.py` | Planar arrays, exact fractional-delay plane waves, moving sources, diffuse noise, ideal FOA |
-| `model/foasalsa/examples.py` | The figures below |
+| `model/foasalsa/examples.py` | CLI that renders the figures below |
+| `visualization/foasalsa.py` | The figure functions (scenes, plotting, style) |
 | `data/tau_nigens.py` | `TauNigens2021` facade: Zenodo record 5476980, metadata parsing, mic geometry |
 | `data/remote_zip.py` | `HttpRangeFile`: read one member of a remote zip without downloading the archive |
 | `data/download.py` | Resumable, md5-checked downloads |
 
-Tests are in `tests/test_foasalsa.py` and `tests/test_tau_nigens.py`. The latter uses a
+Feature-level metrics are in `metrics/salsa.py`, run over the dataset by the
+`evaluate_salsa` DVC stage (`stage/evaluate_salsa.py`).
+
+Tests are in `tests/test_foasalsa.py`, `tests/test_salsa_metrics.py` and `tests/test_tau_nigens.py`. The latter uses a
 local HTTP server with Range support. `make check` runs ruff, pyright and pytest.
 
 ## Decisions
@@ -138,12 +144,12 @@ sphere. There is no room simulator dependency.
 
 ## Findings
 
-All numbers are from `python -m audio_ml.model.foasalsa.examples docs/foasalsa --with-dataset`
-(seeded). The figures live in [`docs/foasalsa/`](../../../../docs/foasalsa).
+All numbers are from `python -m audio_ml.model.foasalsa.examples reports/foasalsa --with-dataset`
+(seeded). The figures live in [`reports/foasalsa/`](../reports/foasalsa).
 
 ### 01: the pipeline on a 5 cm square
 
-![pipeline](../../../../docs/foasalsa/01_pipeline.png)
+![pipeline](../reports/foasalsa/01_pipeline.png)
 
 - The converted W matches the ideal encoding up to about 2 kHz. Y and X follow the ideal
   0.87 : 0.50 ratio but are shrunk at low frequency by the regularization.
@@ -154,10 +160,11 @@ All numbers are from `python -m audio_ml.model.foasalsa.examples docs/foasalsa -
 
 ### 02: a moving source
 
-![moving source](../../../../docs/foasalsa/02_moving_source.png)
+![moving source](../reports/foasalsa/02_moving_source.png)
 
 - A harmonic source circles a 6-mic ring (r = 3 cm) in 8 s. EIV y and x trace sin and cos
-  of the azimuth, and the per-frame azimuth error has a median of **0.2°**.
+  of the azimuth. Scored with `audio_ml.metrics.salsa` against one label per 100 ms frame,
+  the median DOA error is **0.4°** and every frame is detected.
 - The EIV gets visibly sparser over time for this stationary source (the same thing shows in figure 05's harmonic scene after about 2.5 s). The noise-floor tracker
   keeps rising slowly (0.2 % per frame) while a bin stays above the floor, so **long
   stationary sounds gradually get classified as background**. Transient sources (bursts,
@@ -165,7 +172,7 @@ All numbers are from `python -m audio_ml.model.foasalsa.examples docs/foasalsa -
 
 ### 03: planar arrays cannot see elevation
 
-![elevation](../../../../docs/foasalsa/03_elevation_ambiguity.png)
+![elevation](../reports/foasalsa/03_elevation_ambiguity.png)
 
 - For a planar array, the mic signals of a source at +40° and at −40° are bit-identical, so
   no converter can recover Z. Ours returns exactly zero, and the EIV reports el = 0 with the
@@ -177,7 +184,7 @@ All numbers are from `python -m audio_ml.model.foasalsa.examples docs/foasalsa -
 
 ### 04: the usable band is set by geometry, not by the paper's 9 kHz
 
-![aperture](../../../../docs/foasalsa/04_aperture_vs_frequency.png)
+![aperture](../reports/foasalsa/04_aperture_vs_frequency.png)
 
 | Array | c/2d | `max_frequency()` |
 |---|---|---|
@@ -201,7 +208,7 @@ All numbers are from `python -m audio_ml.model.foasalsa.examples docs/foasalsa -
 
 ### 05: what the single-source test does
 
-![coherence](../../../../docs/foasalsa/05_coherence_test.png)
+![coherence](../reports/foasalsa/05_coherence_test.png)
 
 - **Two harmonic sources** (180 Hz and 247 Hz fundamentals, at +40° and −110°) are sparse in
   time-frequency, so most bins are dominated by one source. Two sharp peaks appear, and
@@ -215,7 +222,7 @@ All numbers are from `python -m audio_ml.model.foasalsa.examples docs/foasalsa -
 
 ### 06: diffuse noise and reverberation proxy
 
-![diffuse](../../../../docs/foasalsa/06_diffuse_noise.png)
+![diffuse](../reports/foasalsa/06_diffuse_noise.png)
 
 A bursty source sits in isotropic diffuse noise, on a 3 cm square.
 
@@ -231,17 +238,17 @@ A bursty source sits in isotropic diffuse noise, on a 3 cm square.
 
 ### 07: real data (TAU-NIGENS 2021 eval/mix001)
 
-![tau-nigens](../../../../docs/foasalsa/07_tau_nigens.png)
+![tau-nigens](../reports/foasalsa/07_tau_nigens.png)
 
 The same SALSA was run on the official FOA and on our conversion of the same scene's MIC
-recording. Each was scored against the ground-truth azimuth in frames with a single
-labelled event (268 frames).
+recording. Each was scored with `audio_ml.metrics.salsa` (see [Metrics](#metrics)) against
+all 831 labelled event-frames of the clip, including the ones with 2–3 simultaneous events.
 
-| Input | median abs. azimuth error | EIV bins kept |
-|---|---|---|
-| official FOA, EIV up to 9 kHz | **9.0°** | 45 % |
-| ours (free-field model), EIV up to 9 kHz | 25.9° | 43 % |
-| ours, EIV up to `max_frequency` = 2.7 kHz | 13.8° | 12 % |
+| Input | detected (≤ 20°) | median 3-D DOA error | DOA-band bins kept |
+|---|---|---|---|
+| official FOA, EIV up to 9 kHz | 81 % | **11.3°** | 47 % |
+| ours (free-field model), EIV up to 9 kHz | 60 % | 32.8° | 46 % |
+| ours, EIV up to `max_frequency` = 2.7 kHz | **83 %** | 15.7° | 44 % |
 
 - Our W is coherent with the official W (> 0.99) up to about 2 kHz. Our dipoles reach 0.8–0.95
   coherence between 0.2 and 2 kHz and run about 2 dB hot there. That fits rigid-sphere scattering:
@@ -249,7 +256,66 @@ labelled event (268 frames).
   to the free-field model.
 - Above about 2.5 kHz the free-field model breaks down. The official FOA was encoded with
   filters that model the sphere and stay valid to about 9 kHz.
-- Band-limiting EIV to `max_frequency` recovers most of the accuracy: 25.9° → 13.8°.
+- Band-limiting EIV to `max_frequency` recovers most of the accuracy: 32.8° → 15.7°.
+  It even detects slightly more events than the official FOA, because a narrower band
+  leaves fewer bins to wrongly-placed high-frequency clusters.
+
+## Metrics
+
+`audio_ml.metrics.salsa` scores the EIV channels against DOA labels. It measures how
+well the features line up with the labels: SALSA is only an input feature, and without a
+trained model the DCASE SELD metrics don't apply. The scoring works per 100 ms label frame:
+
+- Each valid EIV bin in the DOA band is assigned to the nearest labelled event.
+- **error**: the 3-D great-circle angle between the label and the mean direction of the
+  bins assigned to it. It is computed when at least 5 bins are assigned.
+- **detected**: at least 5 bins, and at least 10 % of the frame's valid bins, lie within
+  20° of the label. This is the feature-level analogue of DCASE's 20° recall.
+- **coverage**: the share of DOA-band bins that pass SALSA's gates.
+- **spurious share**: the share of valid bins farther than 20° from every label.
+- **Planar arrays:** `horizontal_only=True` turns these into azimuth-only metrics.
+
+The `evaluate_salsa` DVC stage runs this over the first 20 TAU-NIGENS eval clips
+(18 788 labelled event-frames, 400 MB of lazily fetched audio per format). It is configured
+by `params.yaml: salsa_eval`. Summaries, split by polyphony, motion and class, go to
+`reports/salsa/metrics.json` (committed). Per-event and per-frame tables go to
+`reports/salsa/tables/` (DVC-cached).
+
+```sh
+make dvc-repro ARGS="evaluate_salsa"
+```
+
+| Input (20 clips) | detected | median error (3-D / azimuth) | coverage | spurious share |
+|---|---|---|---|---|
+| official FOA, EIV up to 9 kHz | 59 % | **11.8° / 7.8°** | 50 % | **45 %** |
+| ours (free-field), EIV up to 9 kHz | 34 % | 37.5° / 24.9° | 48 % | 85 % |
+| ours, EIV up to `max_frequency` (2.7 kHz) | **61 %** | 19.6° / 11.8° | 43 % | 60 % |
+
+Detection rate by number of simultaneous events, official FOA:
+
+| Simultaneous events | 1 | 2 | 3 |
+|---|---|---|---|
+| detected | 80 % | 61 % | 44 % |
+| median error | 12.0° | 11.5° | 12.1° |
+
+- **Overlap costs detection, not accuracy.** When a source is found, its direction is about
+  equally good at polyphony 1, 2 and 3, roughly 12°. But the share of labels with a
+  supporting cluster falls from 80 % to 44 %. In mixtures, the dominant source takes the
+  coherent bins.
+- **Moving and static sources score the same** (59 % detected, 11–12°). The 7-frame
+  covariance window is short enough for TAU's ≤ 53°/s trajectories.
+- **Class matters a lot.** Detection is high for loud, tonal or impulsive-but-long sounds:
+  crash 92 %, male scream 90 %, speech and screams 81–85 %. It is poor for sounds that are
+  quiet or sparse within a 100 ms frame: footsteps 37 %, piano 39 %, barking dog 49 %,
+  knocking 50 %.
+- **Spurious bins are common even on the official FOA.** 45 % of the valid bins in labelled
+  frames match no label. These come from unlabelled interferers (by design in TAU-NIGENS 2021)
+  and from reverberation. Any model using SALSA has to learn to ignore them.
+- **On our MIC → FOA conversion**, limiting the EIV band to `max_frequency` is essential:
+  34 % → 61 % detected, 37.5° → 19.6° median error.
+  - Detection then matches the official FOA, but the error is about 8° worse.
+  - The spurious share is higher too, 60 % against 45 %.
+  - Both are consistent with the free-field model ignoring the rigid sphere.
 
 ## Conclusions
 
@@ -265,6 +331,10 @@ labelled event (268 frames).
 - **Planar arrays give azimuth-only SALSA.** Elevation is folded onto the horizontal plane
   and Z is zero. A SELD model trained on such features cannot learn elevation, and data
   augmentations that rotate elevation are meaningless for them.
+- **Overlap is SALSA's main limit on real data.** With 2–3 simultaneous events, the
+  share of labels with a supporting EIV cluster falls from 80 % to 44 %. When a cluster
+  exists, though, its direction is just as accurate. The spectrogram channels and the
+  model have to carry the overlapped sources.
 - **The gates are a trade-off, not a fix.** They clean up diffuse noise and mildly overlapping
   sources, but they discard most bins once sources overlap densely. The reference
   noise-floor tracker also slowly suppresses stationary sources.
@@ -279,8 +349,9 @@ labelled event (268 frames).
 - **Dev split.** Joining the split archives needs the `zip` command-line tool, and that path
   was not exercised end-to-end here (~11 GB). The eval split is tested live and through a
   local mock server.
-- **No learning.** No SELD model was trained. The evaluation is geometric: EIV azimuth vs
-  ground truth.
+- **No learning.** No SELD model was trained, so the DCASE SELD metrics (ER/F within 20°,
+  LE/LR) do not apply. `audio_ml.metrics.salsa` measures how well the features line up with
+  the labels.
 - **Hand-tuned constants.** `FoaConverter`'s β = 1e-2 and `max_frequency`'s 0.3 error tolerance
   were set by hand from the synthetic sweeps.
 - **AI tooling.** The code and this write-up were developed with an AI coding assistant

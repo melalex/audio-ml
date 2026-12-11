@@ -35,3 +35,11 @@ train:
 
 evaluate:
   threshold: 0.5
+
+# Feature-level SALSA metrics on TAU-NIGENS 2021 (stage evaluate_salsa).
+salsa_eval:
+  split: eval
+  n_clips: 20  # each clip is fetched lazily (~46 MB for FOA + MIC)
+  match_threshold_deg: 20.0
+  min_bins: 5
+  min_support: 0.1

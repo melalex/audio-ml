@@ -8,6 +8,5 @@ EXTERNAL_DATA_FOLDER = PROJECT_ROOT_DIR / "data" / "external"
 PROCESSED_DATA_FOLDER = PROJECT_ROOT_DIR / "data" / "processed"
 MODELS_FOLDER = PROJECT_ROOT_DIR / "models"
 CONF_FOLDER = PROJECT_ROOT_DIR / "conf"
-RUNS_FOLDER = PROJECT_ROOT_DIR / "runs"  # training runs: metrics, dvclive logs
-REPORTS_FOLDER = PROJECT_ROOT_DIR / "reports"  # evaluation results
+REPORTS_FOLDER = PROJECT_ROOT_DIR / "reports"  # training + evaluation results, figures
 PARAMS_FILE = PROJECT_ROOT_DIR / "params.yaml"

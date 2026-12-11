@@ -46,10 +46,10 @@ stages:
     outs:
       - models/model.pt
     metrics:
-      - runs/train/metrics.json:
+      - reports/train/metrics.json:
           cache: false
     plots:
-      - runs/train/plots/metrics:
+      - reports/train/plots/metrics:
           x: step
           cache: false
 
@@ -67,4 +67,21 @@ stages:
           cache: false
     plots:
       - reports/evaluate/plots:
+          cache: false
+
+  # Feature-level SALSA metrics vs TAU-NIGENS 2021 labels (official FOA and our
+  # MIC -> FOA conversion). Clips are fetched lazily into data/external/.
+  evaluate_salsa:
+    cmd: python3 -m audio_ml.stage.evaluate_salsa
+    deps:
+      - src/audio_ml/stage/evaluate_salsa.py
+      - src/audio_ml/model/foasalsa/
+      - src/audio_ml/metrics/
+      - src/audio_ml/data/tau_nigens.py
+    params:
+      - salsa_eval
+    outs:
+      - reports/salsa/tables
+    metrics:
+      - reports/salsa/metrics.json:
           cache: false

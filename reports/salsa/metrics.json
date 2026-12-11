@@ -1,0 +1,471 @@
+{
+  "n_clips": 20,
+  "official_foa": {
+    "overall": {
+      "n_events": 18788,
+      "detection_rate": 0.5865978284011071,
+      "estimated_rate": 0.9447519693421332,
+      "median_error_deg": 11.771137384504824,
+      "mean_error_deg": 24.563994855877635,
+      "median_azimuth_error_deg": 7.755270172207531,
+      "coverage": 0.4955439572425829,
+      "coverage_labelled": 0.5454350623709768,
+      "coverage_empty": 0.2060397893887049,
+      "spurious_share": 0.4539115652324657
+    },
+    "by_polyphony": {
+      "1": {
+        "n_events": 3860,
+        "detection_rate": 0.7953367875647669,
+        "estimated_rate": 0.9987046632124352,
+        "median_error_deg": 11.950119084775285,
+        "mean_error_deg": 36.18265432617757,
+        "median_azimuth_error_deg": 9.035665309926856
+      },
+      "2": {
+        "n_events": 8400,
+        "detection_rate": 0.608452380952381,
+        "estimated_rate": 0.9516666666666667,
+        "median_error_deg": 11.502010054456353,
+        "mean_error_deg": 20.793674044591178,
+        "median_azimuth_error_deg": 7.714492367766326
+      },
+      "3": {
+        "n_events": 6528,
+        "detection_rate": 0.43504901960784315,
+        "estimated_rate": 0.9039522058823529,
+        "median_error_deg": 12.080490459693962,
+        "mean_error_deg": 22.081366878825897,
+        "median_azimuth_error_deg": 7.303138719650519
+      }
+    },
+    "by_motion": {
+      "static": {
+        "n_events": 10492,
+        "detection_rate": 0.5855890202058711,
+        "estimated_rate": 0.9593023255813954,
+        "median_error_deg": 12.234661589914102,
+        "mean_error_deg": 25.942151025857964,
+        "median_azimuth_error_deg": 8.205613678439732
+      },
+      "moving": {
+        "n_events": 8296,
+        "detection_rate": 0.5878736740597879,
+        "estimated_rate": 0.9263500482160077,
+        "median_error_deg": 11.128581836472955,
+        "mean_error_deg": 22.759031700269052,
+        "median_azimuth_error_deg": 7.172229309668666
+      }
+    },
+    "by_class": {
+      "alarm": {
+        "n_events": 3341,
+        "detection_rate": 0.6013169709667764,
+        "estimated_rate": 0.9919185872493266,
+        "median_error_deg": 11.515838983861123,
+        "mean_error_deg": 21.704400997092424,
+        "median_azimuth_error_deg": 7.994948393339115
+      },
+      "crying baby": {
+        "n_events": 2410,
+        "detection_rate": 0.8178423236514523,
+        "estimated_rate": 0.9809128630705394,
+        "median_error_deg": 10.859675748081003,
+        "mean_error_deg": 20.0386735609709,
+        "median_azimuth_error_deg": 8.40102541363828
+      },
+      "crash": {
+        "n_events": 1309,
+        "detection_rate": 0.9197860962566845,
+        "estimated_rate": 0.9831932773109243,
+        "median_error_deg": 6.289224358825486,
+        "mean_error_deg": 10.34430890966417,
+        "median_azimuth_error_deg": 3.5229924939506247
+      },
+      "barking dog": {
+        "n_events": 815,
+        "detection_rate": 0.49447852760736194,
+        "estimated_rate": 0.9361963190184049,
+        "median_error_deg": 13.606659333925784,
+        "mean_error_deg": 27.840455338703723,
+        "median_azimuth_error_deg": 10.505653269219039
+      },
+      "female scream": {
+        "n_events": 751,
+        "detection_rate": 0.8135818908122503,
+        "estimated_rate": 0.9933422103861518,
+        "median_error_deg": 9.436214587647475,
+        "mean_error_deg": 16.682411832020414,
+        "median_azimuth_error_deg": 5.248855097844242
+      },
+      "female speech": {
+        "n_events": 347,
+        "detection_rate": 0.8472622478386167,
+        "estimated_rate": 0.9971181556195965,
+        "median_error_deg": 7.33014210147622,
+        "mean_error_deg": 17.47857090872066,
+        "median_azimuth_error_deg": 4.099036706393321
+      },
+      "footsteps": {
+        "n_events": 3255,
+        "detection_rate": 0.36620583717357913,
+        "estimated_rate": 0.8519201228878648,
+        "median_error_deg": 19.936259280841988,
+        "mean_error_deg": 34.54363659843483,
+        "median_azimuth_error_deg": 13.977164483992254
+      },
+      "knocking on door": {
+        "n_events": 752,
+        "detection_rate": 0.49867021276595747,
+        "estimated_rate": 0.8922872340425532,
+        "median_error_deg": 16.587225121737752,
+        "mean_error_deg": 33.453337130884044,
+        "median_azimuth_error_deg": 11.178202283983097
+      },
+      "male scream": {
+        "n_events": 234,
+        "detection_rate": 0.8974358974358975,
+        "estimated_rate": 0.9914529914529915,
+        "median_error_deg": 9.148045489677898,
+        "mean_error_deg": 15.5678032884205,
+        "median_azimuth_error_deg": 5.832287555261104
+      },
+      "male speech": {
+        "n_events": 469,
+        "detection_rate": 0.5223880597014925,
+        "estimated_rate": 0.9530916844349681,
+        "median_error_deg": 12.180339966307733,
+        "mean_error_deg": 17.119083976388676,
+        "median_azimuth_error_deg": 8.529546734461974
+      },
+      "ringing phone": {
+        "n_events": 1302,
+        "detection_rate": 0.7849462365591398,
+        "estimated_rate": 0.9976958525345622,
+        "median_error_deg": 10.884253589878936,
+        "mean_error_deg": 17.11447571087375,
+        "median_azimuth_error_deg": 7.442489305514584
+      },
+      "piano": {
+        "n_events": 3803,
+        "detection_rate": 0.3904811990533789,
+        "estimated_rate": 0.9224296607941099,
+        "median_error_deg": 15.45172327573676,
+        "mean_error_deg": 31.90726436345152,
+        "median_azimuth_error_deg": 7.100998353497488
+      }
+    }
+  },
+  "mic_free_field_9k": {
+    "overall": {
+      "n_events": 18788,
+      "detection_rate": 0.3369171811794763,
+      "estimated_rate": 0.9994145199063232,
+      "median_error_deg": 37.466075989539185,
+      "mean_error_deg": 43.60198807137899,
+      "median_azimuth_error_deg": 24.947623913965003,
+      "coverage": 0.4835322316753927,
+      "coverage_labelled": 0.5323312239524193,
+      "coverage_empty": 0.20036529009509566,
+      "spurious_share": 0.8472199201943748
+    },
+    "by_polyphony": {
+      "1": {
+        "n_events": 3860,
+        "detection_rate": 0.5603626943005181,
+        "estimated_rate": 0.9989637305699481,
+        "median_error_deg": 42.78837928515095,
+        "mean_error_deg": 55.85129079352154,
+        "median_azimuth_error_deg": 26.755931148186775
+      },
+      "2": {
+        "n_events": 8400,
+        "detection_rate": 0.3202380952380952,
+        "estimated_rate": 0.9997619047619047,
+        "median_error_deg": 39.5915183840192,
+        "mean_error_deg": 43.14673271422903,
+        "median_azimuth_error_deg": 28.66816073681639
+      },
+      "3": {
+        "n_events": 6528,
+        "detection_rate": 0.2262561274509804,
+        "estimated_rate": 0.999234068627451,
+        "median_error_deg": 33.52966621054176,
+        "mean_error_deg": 36.94706291313333,
+        "median_azimuth_error_deg": 19.843449628681924
+      }
+    },
+    "by_motion": {
+      "static": {
+        "n_events": 10492,
+        "detection_rate": 0.31862371330537553,
+        "estimated_rate": 0.9997140678612276,
+        "median_error_deg": 38.10536442456472,
+        "mean_error_deg": 44.462709105315994,
+        "median_azimuth_error_deg": 26.280052385314065
+      },
+      "moving": {
+        "n_events": 8296,
+        "detection_rate": 0.360053037608486,
+        "estimated_rate": 0.9990356798457087,
+        "median_error_deg": 36.61394197816405,
+        "mean_error_deg": 42.51268993854052,
+        "median_azimuth_error_deg": 23.269161217467698
+      }
+    },
+    "by_class": {
+      "alarm": {
+        "n_events": 3341,
+        "detection_rate": 0.32205926369350496,
+        "estimated_rate": 1.0,
+        "median_error_deg": 36.810749075561574,
+        "mean_error_deg": 43.52308099849566,
+        "median_azimuth_error_deg": 25.280957774376446
+      },
+      "crying baby": {
+        "n_events": 2410,
+        "detection_rate": 0.3879668049792531,
+        "estimated_rate": 1.0,
+        "median_error_deg": 39.721708860238465,
+        "mean_error_deg": 46.90184079434938,
+        "median_azimuth_error_deg": 33.431812381898254
+      },
+      "crash": {
+        "n_events": 1309,
+        "detection_rate": 0.6623376623376623,
+        "estimated_rate": 0.9992360580595875,
+        "median_error_deg": 28.638320541864235,
+        "mean_error_deg": 33.802414422130965,
+        "median_azimuth_error_deg": 19.425752395984233
+      },
+      "barking dog": {
+        "n_events": 815,
+        "detection_rate": 0.3214723926380368,
+        "estimated_rate": 0.9987730061349693,
+        "median_error_deg": 41.501191052187764,
+        "mean_error_deg": 47.34150786037649,
+        "median_azimuth_error_deg": 25.89774224064847
+      },
+      "female scream": {
+        "n_events": 751,
+        "detection_rate": 0.31424766977363516,
+        "estimated_rate": 1.0,
+        "median_error_deg": 41.79741623518332,
+        "mean_error_deg": 43.11038801008236,
+        "median_azimuth_error_deg": 26.962118743009228
+      },
+      "female speech": {
+        "n_events": 347,
+        "detection_rate": 0.3659942363112392,
+        "estimated_rate": 1.0,
+        "median_error_deg": 38.80655826301216,
+        "mean_error_deg": 49.576709162119684,
+        "median_azimuth_error_deg": 20.84053862522933
+      },
+      "footsteps": {
+        "n_events": 3255,
+        "detection_rate": 0.15944700460829492,
+        "estimated_rate": 0.9981566820276497,
+        "median_error_deg": 46.43952548074272,
+        "mean_error_deg": 49.95945750913868,
+        "median_azimuth_error_deg": 31.206721638839497
+      },
+      "knocking on door": {
+        "n_events": 752,
+        "detection_rate": 0.3550531914893617,
+        "estimated_rate": 1.0,
+        "median_error_deg": 42.26403936427597,
+        "mean_error_deg": 47.86091652749223,
+        "median_azimuth_error_deg": 26.930791931378238
+      },
+      "male scream": {
+        "n_events": 234,
+        "detection_rate": 0.48717948717948717,
+        "estimated_rate": 0.9957264957264957,
+        "median_error_deg": 45.101337194730135,
+        "mean_error_deg": 53.364443108027686,
+        "median_azimuth_error_deg": 26.715324567611304
+      },
+      "male speech": {
+        "n_events": 469,
+        "detection_rate": 0.31769722814498935,
+        "estimated_rate": 0.9957356076759062,
+        "median_error_deg": 39.52777975260041,
+        "mean_error_deg": 43.625555386647406,
+        "median_azimuth_error_deg": 25.82875581421399
+      },
+      "ringing phone": {
+        "n_events": 1302,
+        "detection_rate": 0.41397849462365593,
+        "estimated_rate": 1.0,
+        "median_error_deg": 34.86083271221077,
+        "mean_error_deg": 39.25655585525971,
+        "median_azimuth_error_deg": 21.541170118431495
+      },
+      "piano": {
+        "n_events": 3803,
+        "detection_rate": 0.3257954246647384,
+        "estimated_rate": 1.0,
+        "median_error_deg": 31.172907447893337,
+        "mean_error_deg": 38.31531505113262,
+        "median_azimuth_error_deg": 17.640518041469534
+      }
+    }
+  },
+  "mic_free_field_band": {
+    "overall": {
+      "n_events": 18788,
+      "detection_rate": 0.606025122418565,
+      "estimated_rate": 0.9418777943368107,
+      "median_error_deg": 19.592203141904875,
+      "mean_error_deg": 30.441774036631465,
+      "median_azimuth_error_deg": 11.766970079180908,
+      "coverage": 0.4309380580357143,
+      "coverage_labelled": 0.47467599473845806,
+      "coverage_empty": 0.17713901036605115,
+      "spurious_share": 0.6008880493036148
+    },
+    "by_polyphony": {
+      "1": {
+        "n_events": 3860,
+        "detection_rate": 0.783678756476684,
+        "estimated_rate": 0.9930051813471502,
+        "median_error_deg": 21.728148059621955,
+        "mean_error_deg": 40.996187253739976,
+        "median_azimuth_error_deg": 13.665034686488667
+      },
+      "2": {
+        "n_events": 8400,
+        "detection_rate": 0.6132142857142857,
+        "estimated_rate": 0.9552380952380952,
+        "median_error_deg": 19.825136434695736,
+        "mean_error_deg": 28.039626524799267,
+        "median_azimuth_error_deg": 12.548953863375715
+      },
+      "3": {
+        "n_events": 6528,
+        "detection_rate": 0.49172794117647056,
+        "estimated_rate": 0.8944546568627451,
+        "median_error_deg": 18.21871688286781,
+        "mean_error_deg": 26.814400475022392,
+        "median_azimuth_error_deg": 9.889166381085374
+      }
+    },
+    "by_motion": {
+      "static": {
+        "n_events": 10492,
+        "detection_rate": 0.6117041555470835,
+        "estimated_rate": 0.9478650400304994,
+        "median_error_deg": 20.013445780199,
+        "mean_error_deg": 30.52193602572872,
+        "median_azimuth_error_deg": 12.211623264605976
+      },
+      "moving": {
+        "n_events": 8296,
+        "detection_rate": 0.5988428158148505,
+        "estimated_rate": 0.9343056894889104,
+        "median_error_deg": 19.130309583617997,
+        "mean_error_deg": 30.33892137483657,
+        "median_azimuth_error_deg": 11.244583187649312
+      }
+    },
+    "by_class": {
+      "alarm": {
+        "n_events": 3341,
+        "detection_rate": 0.6647710266387309,
+        "estimated_rate": 0.9766536964980544,
+        "median_error_deg": 19.44610369642104,
+        "mean_error_deg": 27.17457870702151,
+        "median_azimuth_error_deg": 11.883649742324991
+      },
+      "crying baby": {
+        "n_events": 2410,
+        "detection_rate": 0.7211618257261411,
+        "estimated_rate": 0.9568464730290457,
+        "median_error_deg": 18.556154675696398,
+        "mean_error_deg": 27.940839823749698,
+        "median_azimuth_error_deg": 13.611732189520936
+      },
+      "crash": {
+        "n_events": 1309,
+        "detection_rate": 0.8968678380443086,
+        "estimated_rate": 0.972498090145149,
+        "median_error_deg": 14.043862584019232,
+        "mean_error_deg": 16.962376510441217,
+        "median_azimuth_error_deg": 6.4963454602235515
+      },
+      "barking dog": {
+        "n_events": 815,
+        "detection_rate": 0.5840490797546012,
+        "estimated_rate": 0.9423312883435583,
+        "median_error_deg": 19.451202159239333,
+        "mean_error_deg": 29.665944515832148,
+        "median_azimuth_error_deg": 13.083501284831911
+      },
+      "female scream": {
+        "n_events": 751,
+        "detection_rate": 0.6324900133155792,
+        "estimated_rate": 0.9826897470039947,
+        "median_error_deg": 21.07594620832711,
+        "mean_error_deg": 30.661632964565303,
+        "median_azimuth_error_deg": 14.052593149241147
+      },
+      "female speech": {
+        "n_events": 347,
+        "detection_rate": 0.7982708933717579,
+        "estimated_rate": 0.9510086455331412,
+        "median_error_deg": 18.993931747774766,
+        "mean_error_deg": 26.97855972996366,
+        "median_azimuth_error_deg": 9.339096884040856
+      },
+      "footsteps": {
+        "n_events": 3255,
+        "detection_rate": 0.3029185867895545,
+        "estimated_rate": 0.864516129032258,
+        "median_error_deg": 35.88163492200832,
+        "mean_error_deg": 45.64536470954388,
+        "median_azimuth_error_deg": 22.128260825417655
+      },
+      "knocking on door": {
+        "n_events": 752,
+        "detection_rate": 0.550531914893617,
+        "estimated_rate": 0.9335106382978723,
+        "median_error_deg": 22.10432447136521,
+        "mean_error_deg": 35.146569534878815,
+        "median_azimuth_error_deg": 13.111174486810569
+      },
+      "male scream": {
+        "n_events": 234,
+        "detection_rate": 0.8547008547008547,
+        "estimated_rate": 0.9957264957264957,
+        "median_error_deg": 23.34137194600996,
+        "mean_error_deg": 29.9848032202657,
+        "median_azimuth_error_deg": 13.044657591019842
+      },
+      "male speech": {
+        "n_events": 469,
+        "detection_rate": 0.5501066098081023,
+        "estimated_rate": 0.9680170575692963,
+        "median_error_deg": 21.406012423420393,
+        "mean_error_deg": 25.907539921335076,
+        "median_azimuth_error_deg": 12.602727100377592
+      },
+      "ringing phone": {
+        "n_events": 1302,
+        "detection_rate": 0.7142857142857143,
+        "estimated_rate": 0.9662058371735791,
+        "median_error_deg": 16.56334082716225,
+        "mean_error_deg": 23.544917262427106,
+        "median_azimuth_error_deg": 10.158286814582368
+      },
+      "piano": {
+        "n_events": 3803,
+        "detection_rate": 0.5882198264528005,
+        "estimated_rate": 0.9353142256113595,
+        "median_error_deg": 18.399737788784392,
+        "mean_error_deg": 30.419091812224266,
+        "median_azimuth_error_deg": 9.021004532745565
+      }
+    }
+  }
+}

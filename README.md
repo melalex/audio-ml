@@ -22,8 +22,9 @@ data/external/   raw downloads (audio archives, annotations) - gitignored
 data/processed/  DVC stage outputs: data/processed/<dataset>/{clips,features}
 models/          trained models (DVC output) - gitignored
 notebooks/       research notebooks, NNN-<initials>-<topic>.ipynb (git-lfs)
-reports/         evaluation results (metrics JSON committed, plots DVC-cached)
-runs/            training runs (metrics JSON, dvclive logs)
+docs/            write-ups (docs/foasalsa.md)
+reports/         training/evaluation results (metrics JSON committed, plots DVC-cached),
+                 reports/foasalsa/ figures (committed)
 src/audio_ml/
   definitions.py paths used across the project
   data/          dataset loaders and annotation parsing
@@ -34,7 +35,6 @@ src/audio_ml/
   util/          shared helpers
   visualization/ plotting helpers
 tests/           pytest suite (fixtures in tests/data/)
-tools/           one-off scripts
 dvc.yaml         pipeline: prepare_data -> featurize -> train -> evaluate
 params.yaml      pipeline hyperparameters
 ```
@@ -44,10 +44,10 @@ params.yaml      pipeline hyperparameters
 `audio_ml.model.foasalsa` converts microphone-array audio to first-order ambisonics and
 computes SALSA features. `audio_ml.data.tau_nigens` is a facade over the TAU-NIGENS Spatial
 Sound Events 2021 dataset. The decisions, findings and figures are in
-[src/audio_ml/model/foasalsa/README.md](src/audio_ml/model/foasalsa/README.md).
+[docs/foasalsa.md](docs/foasalsa.md).
 
 ```sh
-python -m audio_ml.model.foasalsa.examples docs/foasalsa [--with-dataset]
+python -m audio_ml.model.foasalsa.examples reports/foasalsa [--with-dataset]
 ```
 
 ## Static analysis and tests

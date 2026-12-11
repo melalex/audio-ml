@@ -5,3 +5,5 @@
 # Local-only artifacts dvc should never scan.
 .venv/
 notebooks/
+__pycache__/
+*.pyc
