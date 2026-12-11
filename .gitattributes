@@ -1,0 +1,5 @@
+# Notebooks keep their rendered outputs (plots, audio players) - they get large,
+# so they live in LFS.
+notebooks/*.ipynb filter=lfs diff=lfs merge=lfs -text
+
+*.sh text eol=lf

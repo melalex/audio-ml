@@ -1,0 +1,39 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+Environment is managed by uv (`.venv`, Python 3.12, `uv.lock`); the Makefile wraps everything.
+
+```sh
+make install                     # uv sync --all-extras (deps + notebook/export extras + dev group)
+make check                       # lint + format-check + typecheck + test - run before finishing
+make lint / make format          # ruff check / ruff format + ruff check --fix
+make typecheck                   # pyright (basic mode, src/ tests/ tools/)
+make test ARGS="tests/test_definitions.py::test_params_load"   # single test
+```
+
+Lint/type/test config lives only in `pyproject.toml` (`[tool.ruff]`, `[tool.pyright]`, `[tool.pytest.ini_options]`).
+
+DVC: `make dvc-repro`, `make dvc-dag`, `make dvc-metrics`, `make dvc-exp-run ARGS="-S train.learning_rate=3e-4"`, `make dvc-exp-show`. Extra flags go through `ARGS=`. Select stage subsets with `make dvc-repro ARGS="-s --glob 'featurize@*'"`.
+
+## Architecture
+
+The project is a DVC pipeline over a `src/`-layout package `audio_ml`:
+
+- `dvc.yaml` defines `prepare_data → featurize → train → evaluate`. `prepare_data` and `featurize` use `foreach: ${datasets}` (one stage instance and `dvc.lock` entry per dataset, e.g. `featurize@example`). `train` / `evaluate` consume all of `data/processed`.
+- Each stage's `cmd` is `python3 -m audio_ml.stage.<name>`; the Makefile puts `.venv/bin` first on `PATH` so that resolves to the venv. Stage modules live in `src/audio_ml/stage/` and read hyperparameters via `audio_ml.stage.common.load_params()` (which loads `params.yaml`).
+- **When adding a stage or changing what a stage reads, update its `deps:` and `params:` in `dvc.yaml`** — DVC only re-runs a stage when a listed dep/param changes.
+- Domain code is split by concern: `data/` (loaders, annotations), `features/` (spectrograms etc.), `model/`, `metrics/`, `visualization/`, `util/`. Stage modules should stay thin and call into these.
+- All filesystem paths come from `audio_ml/definitions.py` (`PROJECT_ROOT_DIR`, `EXTERNAL_DATA_FOLDER`, `PROCESSED_DATA_FOLDER`, `MODELS_FOLDER`, `RUNS_FOLDER`, `REPORTS_FOLDER`, `PARAMS_FILE`) — use those rather than hard-coding paths.
+
+Stage modules are currently stubs that parse args and raise `NotImplementedError`.
+
+## Data and artifact conventions
+
+- `data/external/<dataset>/` holds raw downloads; `data/processed/<dataset>/{clips,features}` holds stage outputs. All of `data/` is gitignored — never delete it in cleanup (`make clean` deliberately leaves it).
+- `models/` is a DVC output, gitignored.
+- `runs/` (training) and `reports/` (evaluation): git keeps only lightweight text (metrics JSON/CSV/YAML); images and audio there are gitignored and should be DVC-cached outputs. Metrics files are declared with `cache: false` so they're committed.
+- Experiment hyperparameters go in `params.yaml` (DVC-tracked); machine-local settings go in `conf/config.toml` (gitignored; template in `conf/config.example.toml`).
+- Notebooks in `notebooks/` are stored in git-lfs (`.gitattributes`) and excluded from ruff and DVC scanning.

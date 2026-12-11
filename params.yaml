@@ -1,0 +1,37 @@
+# Hyperparameters read by the dvc.yaml stages. Override per-experiment with
+# `make dvc-exp-run ARGS="-S train.learning_rate=3e-4"`.
+
+seed: 42
+
+# Datasets under data/processed/<dataset>/ (raw downloads in data/external/).
+datasets:
+  - example
+
+audio:
+  sample_rate: 16000
+  mono: true
+  # Analysis window the detector sees, seconds.
+  clip_duration_s: 1.0
+  hop_duration_s: 0.5
+
+features:
+  type: log_mel
+  n_fft: 512
+  hop_length: 160
+  n_mels: 64
+  f_min: 20
+  f_max: 8000
+
+split:
+  val_ratio: 0.1
+  test_ratio: 0.1
+
+train:
+  model: cnn_small
+  batch_size: 32
+  epochs: 30
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-4
+
+evaluate:
+  threshold: 0.5

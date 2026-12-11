@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audio-ml"
+version = "0.1.0"
+description = "Audio event detection: data preparation, training and evaluation"
+requires-python = ">=3.12"
+
+dependencies = [
+    "numpy>=2",
+    "scipy>=1.13",
+    "pandas>=2.2",
+    "matplotlib>=3.9",
+    "scikit-learn>=1.5",
+    "tqdm>=4.66",
+    "PyYAML>=6.0",
+    # Audio I/O and feature extraction.
+    "soundfile>=0.12",
+    "librosa>=0.10",
+    "torch>=2.4",
+    "torchaudio>=2.4",
+    # Pipeline + experiment tracking (dvc.yaml stages log metrics via dvclive).
+    "dvc>=3.0",
+    "dvclive>=3.0",
+    "ipykernel>=6.0",
+    "ipywidgets>=8.1",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyter>=1.0"]
+# Model export for deployment.
+export = ["onnx>=1.16", "onnxruntime>=1.18"]
+
+[dependency-groups]
+# Dev-only tools, installed by `uv sync` (see Makefile lint/format/typecheck/test).
+dev = ["pytest>=7.4", "ruff>=0.8", "pyright>=1.1"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.12"
+typeCheckingMode = "basic"
+include = ["src", "tests", "tools"]
+exclude = ["**/__pycache__", "**/.venv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

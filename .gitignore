@@ -1,0 +1,39 @@
+# Datasets: raw downloads (data/external) and DVC stage outputs (data/processed)
+# are never tracked by git - DVC owns what is reproducible.
+/data/
+/models/*
+!/models/.gitkeep
+/.venv
+/.vscode
+/.idea
+__pycache__
+*.log
+.DS_Store
+build/
+dist/
+*.egg-info/
+*.egg
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local secrets / machine-specific config (conf/config.example.toml is the template).
+/conf/config.toml
+
+# dvclive scratch output when run outside `dvc exp run`.
+/dvclive/
+
+# What git keeps of `reports/` and `runs/` is lightweight text only (JSON/CSV/YAML).
+# Plots and audio are DVC-cached stage outputs or rendered from committed text.
+/reports/**/*.png
+/reports/**/*.jpg
+/reports/**/*.svg
+/reports/**/*.pdf
+/reports/**/*.wav
+/reports/**/*.flac
+/runs/**/*.png
+/runs/**/*.jpg
+/runs/**/*.svg
+/runs/**/*.pdf
+/runs/**/*.wav
+/runs/**/*.flac

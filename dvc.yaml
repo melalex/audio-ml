@@ -1,0 +1,70 @@
+# prepare_data and featurize run once per entry of params.yaml's `datasets`
+# (e.g. `featurize@example`), so each dataset keeps its own dvc.lock entry.
+# Select with `dvc repro -s --glob 'featurize@*'`.
+stages:
+  # Raw audio + annotations (data/external/<dataset>) -> resampled clips + labels.
+  prepare_data:
+    foreach: ${datasets}
+    do:
+      cmd: python3 -m audio_ml.stage.prepare_data --dataset ${item}
+      deps:
+        - src/audio_ml/stage/prepare_data.py
+        - src/audio_ml/data/
+        - data/external/${item}
+      params:
+        - seed
+        - audio
+        - split
+      outs:
+        - data/processed/${item}/clips
+
+  # Clips -> feature tensors (e.g. log-mel spectrograms).
+  featurize:
+    foreach: ${datasets}
+    do:
+      cmd: python3 -m audio_ml.stage.featurize --dataset ${item}
+      deps:
+        - src/audio_ml/stage/featurize.py
+        - src/audio_ml/features/
+        - data/processed/${item}/clips
+      params:
+        - audio
+        - features
+      outs:
+        - data/processed/${item}/features
+
+  train:
+    cmd: python3 -m audio_ml.stage.train
+    deps:
+      - src/audio_ml/stage/train.py
+      - src/audio_ml/model/
+      - data/processed
+    params:
+      - seed
+      - features
+      - train
+    outs:
+      - models/model.pt
+    metrics:
+      - runs/train/metrics.json:
+          cache: false
+    plots:
+      - runs/train/plots/metrics:
+          x: step
+          cache: false
+
+  evaluate:
+    cmd: python3 -m audio_ml.stage.evaluate
+    deps:
+      - src/audio_ml/stage/evaluate.py
+      - src/audio_ml/metrics/
+      - models/model.pt
+      - data/processed
+    params:
+      - evaluate
+    metrics:
+      - reports/evaluate/metrics.json:
+          cache: false
+    plots:
+      - reports/evaluate/plots:
+          cache: false

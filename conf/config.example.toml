@@ -1,0 +1,9 @@
+# Copy to conf/config.toml (gitignored) for machine-local settings.
+# Experiment hyperparameters belong in params.yaml (tracked by DVC), not here.
+
+[data]
+# dataset = "path/to/dataset"
+
+[device]
+# "auto" | "cpu" | "cuda" | "mps"
+# accelerator = "auto"
