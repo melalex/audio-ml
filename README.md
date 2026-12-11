@@ -39,6 +39,17 @@ dvc.yaml         pipeline: prepare_data -> featurize -> train -> evaluate
 params.yaml      pipeline hyperparameters
 ```
 
+## FOA conversion and SALSA features
+
+`audio_ml.model.foasalsa` converts microphone-array audio to first-order ambisonics and
+computes SALSA features. `audio_ml.data.tau_nigens` is a facade over the TAU-NIGENS Spatial
+Sound Events 2021 dataset. The decisions, findings and figures are in
+[src/audio_ml/model/foasalsa/README.md](src/audio_ml/model/foasalsa/README.md).
+
+```sh
+python -m audio_ml.model.foasalsa.examples docs/foasalsa [--with-dataset]
+```
+
 ## Static analysis and tests
 
 Configured in `pyproject.toml` (`[tool.ruff]`, `[tool.pyright]`, `[tool.pytest.ini_options]`).

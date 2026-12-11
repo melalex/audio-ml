@@ -28,6 +28,8 @@ The project is a DVC pipeline over a `src/`-layout package `audio_ml`:
 - Domain code is split by concern: `data/` (loaders, annotations), `features/` (spectrograms etc.), `model/`, `metrics/`, `visualization/`, `util/`. Stage modules should stay thin and call into these.
 - All filesystem paths come from `audio_ml/definitions.py` (`PROJECT_ROOT_DIR`, `EXTERNAL_DATA_FOLDER`, `PROCESSED_DATA_FOLDER`, `MODELS_FOLDER`, `RUNS_FOLDER`, `REPORTS_FOLDER`, `PARAMS_FILE`) — use those rather than hard-coding paths.
 
+- `model/foasalsa/` (A-format -> FOA converter, SALSA features, synthetic scenes, `examples.py`) is self-contained: it does not import `audio_ml.data` or `definitions`. Its README holds the design decisions and findings, and `docs/foasalsa/` holds the committed figures, regenerated with `python -m audio_ml.model.foasalsa.examples docs/foasalsa --with-dataset`. `data/tau_nigens.py` is the TAU-NIGENS 2021 facade. Eval clips load lazily over HTTP Range (`data/remote_zip.py`).
+
 Stage modules are currently stubs that parse args and raise `NotImplementedError`.
 
 ## Data and artifact conventions
