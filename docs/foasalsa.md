@@ -145,7 +145,8 @@ sphere. There is no room simulator dependency.
 ## Findings
 
 All numbers are from `python -m audio_ml.model.foasalsa.examples reports/foasalsa --with-dataset`
-(seeded). The figures live in [`reports/foasalsa/`](../reports/foasalsa).
+(seeded), except 08, which comes from a separate analysis script. The figures live in
+[`reports/foasalsa/`](../reports/foasalsa).
 
 ### 01: the pipeline on a 5 cm square
 
@@ -260,6 +261,58 @@ all 831 labelled event-frames of the clip, including the ones with 2–3 simulta
   It even detects slightly more events than the official FOA, because a narrower band
   leaves fewer bins to wrongly-placed high-frequency clusters.
 
+### 08: converted FOA vs the official FOA (20 eval clips)
+
+TAU-NIGENS ships each scene in both formats, so the official FOA is a reference for our
+MIC→FOA conversion. The error is NMSE, error power ÷ reference power, so 0 dB means the
+error is as large as the signal. It is computed from STFTs with the SALSA settings,
+summed over eval clips mix001–mix020.
+
+The official FOA was encoded from all 32 Eigenmike capsules, so a 4-capsule encoder
+cannot match it exactly. To separate that limit from our model's error, an **oracle**
+was fitted too: the per-frequency 4×4 linear encoder that best reproduces the official
+FOA, fitted on mix001–010 and scored on mix011–020.
+
+| Band | Channel | Ours | Oracle | Coherence with official | Our level vs official |
+|---|---|---|---|---|---|
+| 50 Hz–2.7 kHz | W | **−9.2 dB** | −14.8 dB | 0.97 | −1.7 dB |
+| | Y | −2.3 dB | −6.4 dB | 0.76 | +0.1 dB |
+| | Z | −2.0 dB | −8.4 dB | 0.68 | −1.6 dB |
+| | X | −2.6 dB | −7.8 dB | 0.86 | +0.7 dB |
+| 2.7–9 kHz | all | −1.3 to +0.2 dB | −2.6 to 0 dB | 0.16–0.37 | −4 to −8 dB |
+| 9–12 kHz | all | ≈ 0 dB | 0 to +3 dB | ≤ 0.26 | −16 to −22 dB |
+
+Over the full band, the time-domain NMSE is −7.8 dB for W and −1.3 to −2.2 dB for the
+dipoles. The two signals are aligned: W's cross-correlation peaks at a lag of 0–1 samples
+on every clip. W's error below 2.7 kHz ranges from −6.9 to −12.3 dB across clips.
+
+- **W is good below about 2.7 kHz.** Coherence is 0.97, and the level is 1.7 dB low.
+- **Four capsules cannot reproduce the official dipoles.** Even the oracle reaches only
+  −6 to −10 dB below 2.5 kHz. With a 4.2 cm radius, higher-order components of the
+  reverberant field leak into a 4-capsule first-order estimate, and no linear filter
+  removes that. Above about 3 kHz the oracle fails too: no linear 4-capsule encoder can
+  reproduce the official FOA there.
+- **The free-field model costs another 4–6 dB on the dipoles below 2.5 kHz.**
+
+  | Frequency | 200–300 Hz | 1 kHz | 1.5–2 kHz |
+  |---|---|---|---|
+  | Our dipole error | about −6 dB | about −3 dB | about −1 dB |
+  | Oracle dipole error | | −7 to −10 dB | −7 to −10 dB |
+
+  The model ignores scattering by the rigid sphere. This is the part a rigid-sphere
+  steering model should recover.
+- **Above 2.7 kHz our output is 4–22 dB below the official level.** The regularization
+  shrinks the encoder once the model no longer fits. That is why limiting EIV to
+  `max_frequency` = 2.7 kHz matters in [07](#07-real-data-tau-nigens-2021-evalmix001).
+- **Large waveform errors do not translate one-to-one into DOA errors.**
+  - The EIV of a bin is the principal eigenvector of a 7-frame covariance, after the
+    coherence test. Error spread over many directions, like the higher-order leakage,
+    mostly fails that test instead of biasing the direction.
+  - Hence converted FOA gives about the same detection rate as the official FOA
+    (61 % vs 59 %, see [Metrics](#metrics)), but a larger error: 19.6° vs 11.8° median.
+
+These numbers come from a one-off analysis script. It is not yet a pipeline stage.
+
 ## Metrics
 
 `audio_ml.metrics.salsa` scores the EIV channels against DOA labels. It measures how
@@ -340,7 +393,10 @@ Detection rate by number of simultaneous events, official FOA:
   noise-floor tracker also slowly suppresses stationary sources.
 - **To use the TAU-NIGENS MIC set at full bandwidth**, the converter would need a
   rigid-sphere steering model (spherical-harmonic scattering terms) instead of the free-field
-  one. It is the natural next step; its interface would be the same.
+  one. It is the natural next step; its interface would be the same. Against the official
+  FOA, it could recover the 4–6 dB dipole gap between our encoder and the 4-capsule oracle
+  below 2.5 kHz ([08](#08-converted-foa-vs-the-official-foa-20-eval-clips)). Above about
+  3 kHz, four capsules cannot match the 32-capsule encoding with any linear filter.
 
 ## Scope and limitations
 
