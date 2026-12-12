@@ -28,7 +28,6 @@ reports/         training/evaluation results (metrics JSON committed, plots DVC-
 src/audio_ml/
   definitions.py paths used across the project
   data/          dataset loaders and annotation parsing
-  features/      feature extraction (log-mel, MFCC, ...)
   model/         model architectures
   metrics/       detection metrics
   stage/         DVC stage entry points (python -m audio_ml.stage.<name>)

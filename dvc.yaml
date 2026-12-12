@@ -25,7 +25,6 @@ stages:
       cmd: python3 -m audio_ml.stage.featurize --dataset ${item}
       deps:
         - src/audio_ml/stage/featurize.py
-        - src/audio_ml/features/
         - data/processed/${item}/clips
       params:
         - audio
